@@ -9,6 +9,7 @@ function List({ items, deleteItem, editItem, toggleComplete }) {
     <ul className="list-container">
       {items.map(item => (
         <li key={item.id} className={`list-item ${item.completada ? 'item-completed' : ''}`}>
+          <div className="item-image-placeholder">Imagen</div>
           <div className="item-left">
             <input
               type="checkbox"
