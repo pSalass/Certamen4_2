@@ -38,6 +38,8 @@ function App() {
   return (
     <div className="app-container">
       <h1 className="app-title">CRUD con LocalStorage</h1>
+      
+      <p className="item-counter">Total: {items.length}</p>
 
       <Form addOrUpdateItem={addOrUpdateItem} itemToEdit={itemToEdit} />
       
