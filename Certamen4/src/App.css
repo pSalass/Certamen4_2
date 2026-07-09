@@ -180,6 +180,80 @@ button:hover {
   text-align: left;
 }
 
+/* =========================================
+   Checkbox y Tachado (Completado)
+   ========================================= */
+.item-left {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  text-align: left;
+}
+
+.check-tarea {
+  margin-right: 15px;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #28a745;
+  flex-shrink: 0;
+}
+
+.check-tarea:focus {
+  outline: 2px solid #28a745;
+  outline-offset: 2px;
+}
+
+.item-completed .item-text {
+  text-decoration: line-through;
+  color: #a0a0a0;
+  font-style: italic;
+}
+
+.item-completed {
+  background-color: #f1f1f1;
+}
+
+/* =========================================
+   Buscador (Search Input)
+   ========================================= */
+.search-input {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.search-input:focus {
+  border-color: #ffc107;
+  box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.1);
+}
+
+/* =========================================
+   Botón Borrar Todo
+   ========================================= */
+.btn-clear-all {
+  background-color: #343a40;
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+}
+
+.btn-clear-all:hover {
+  background-color: #23272b;
+}
+
+/* Botones deshabilitados */
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 /* Contenedor para alinear los botones de la lista */
 .action-buttons {
   display: flex;
@@ -193,7 +267,7 @@ button:hover {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.btn-edit:hover {
+.btn-edit:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
   opacity: 1 !important;

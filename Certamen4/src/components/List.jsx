@@ -1,6 +1,6 @@
 import React from 'react';
 
-function List({ items, deleteItem, editItem }) {
+function List({ items, deleteItem, editItem, toggleComplete }) {
   if (items.length === 0) {
     return <p className="empty-message">📝 No hay elementos aún. ¡Agrega uno!</p>;
   }
@@ -8,12 +8,21 @@ function List({ items, deleteItem, editItem }) {
   return (
     <ul className="list-container">
       {items.map(item => (
-        <li key={item.id} className="list-item">
-          <span className="item-text">{item.value}</span>
+        <li key={item.id} className={`list-item ${item.completada ? 'item-completed' : ''}`}>
+          <div className="item-left">
+            <input
+              type="checkbox"
+              className="check-tarea"
+              checked={item.completada}
+              onChange={() => toggleComplete(item.id)}
+            />
+            <span className="item-text">{item.value}</span>
+          </div>
           <div className="action-buttons">
             <button
               className="btn-edit"
               onClick={() => editItem(item)}
+              disabled={item.completada}
             >
               ✏️ Editar
             </button>

@@ -10,6 +10,7 @@ function App() {
   });
 
   const [itemToEdit, setItemToEdit] = useState(null);
+  const [busqueda, setBusqueda] = useState("");
 
   useEffect(() => {
     localStorage.setItem('items', JSON.stringify(items));
@@ -20,7 +21,7 @@ function App() {
       setItems(items.map(item => item.id === itemToEdit.id ? { ...item, value } : item));
       setItemToEdit(null);
     } else {
-      setItems([...items, { id: Date.now(), value }]);
+      setItems([...items, { id: Date.now(), value, completada: false }]);
     }
   };
 
@@ -35,19 +36,52 @@ function App() {
     setItemToEdit(item);
   };
 
+  const toggleComplete = (id) => {
+    setItems(items.map(item => 
+      item.id === id ? { ...item, completada: !item.completada } : item
+    ));
+  };
+
+  const clearAll = () => {
+    if (items.length === 0) return;
+    const confirmar = window.confirm("⚠️ ¿Estás seguro de que quieres BORRAR TODO el contenido? Esta acción no se puede deshacer.");
+    if (confirmar) {
+      setItems([]);
+    }
+  };
+
+  const itemsFiltrados = items.filter(item => 
+    item.value.toLowerCase().includes(busqueda.toLowerCase())
+  );
+
   return (
     <div className="app-container">
       <h1 className="app-title">CRUD con LocalStorage</h1>
       
       <p className="item-counter">Total: {items.length}</p>
 
+      <input 
+        type="text"
+        className="search-input"
+        placeholder="🔍 Buscar elemento..."
+        value={busqueda}
+        onChange={(e) => setBusqueda(e.target.value)}
+      />
+
       <Form addOrUpdateItem={addOrUpdateItem} itemToEdit={itemToEdit} />
       
       <List 
-        items={items} 
+        items={itemsFiltrados} 
         deleteItem={deleteItem} 
         editItem={editItem} 
+        toggleComplete={toggleComplete} 
       />
+
+      {items.length > 0 && (
+        <button className="btn-clear-all" onClick={clearAll}>
+          🗑️ Borrar Todos Los Elementos
+        </button>
+      )}
     </div>
   );
 }
